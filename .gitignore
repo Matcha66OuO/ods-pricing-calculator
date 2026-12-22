@@ -25,3 +25,6 @@ dist-ssr
 
 # Codex run artifacts
 .codex-*
+
+# Internal task briefs
+TASK.md
