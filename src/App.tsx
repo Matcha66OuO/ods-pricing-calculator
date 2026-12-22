@@ -93,7 +93,7 @@ function App(){
  const status=(v:typeof test)=><span className={'status '+(!valid(v.gap)?'neutral':v.gap>=-1e-8?'good':v.profit>=0?'warn':'bad')}>{v.status}</span>
  const shippingSelect=<select aria-label="國際運費模式" value={s.mode} onChange={e=>update({mode:+e.target.value})}>{modes.map((m,i)=><option key={m} value={i}>{i<3?'HIKARINOHOUSE ':i<5?'日本郵局 ':''}{m}</option>)}</select>
  const addButton=<button className="primary" disabled={!valid(price)||!valid(test.ods)} onClick={add}><ClipboardPlus size={18}/>加入<span className="hidden sm:inline">批次</span>清單</button>
- return <MotionConfig reducedMotion="user"><header><div className="wrap row"><div className="brand"><img src="./leaf.svg" alt=""/>一抹日常<small>OneDailySelect</small></div>
+ return <MotionConfig reducedMotion="user"><header><div className="wrap row"><div className="brand whitespace-nowrap"><img src="./leaf.svg" alt=""/>一抹日常<small className="hidden sm:inline">OneDailySelect</small></div>
  <div className="rate"><button onClick={()=>showFx(!fx)} aria-expanded={fx}><ArrowRightLeft size={16}/>{s.manual?'手動':'即時'}匯率 <b>{fmt(market,4)}</b><small>{loading?'更新中':live.time||'預設'}</small><ChevronDown size={14}/></button><button aria-label="更新匯率" disabled={loading} onClick={()=>{busy(true);void refresh()}}><RefreshCw size={15} className={loading?'animate-spin':''}/></button></div></div></header>
  <main className="wrap">
  {fx&&<section className="fx"><Row label="市場即時">{fmt(live.rate,6)}</Row><p>{live.time?'ExchangeRate-API・台北時間 '+live.time:'臺銀即期賣出預設值 0.2070'}</p>

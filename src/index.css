@@ -140,9 +140,8 @@ main{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
 
 @media(max-width:600px){
 header .wrap{height:68px}
-.brand{position:relative;gap:7px;font-size:16px;padding-bottom:13px}
-.brand img{width:32px;position:relative;top:6px}
-.brand small{position:absolute;font-size:11px;border:0;padding:0;left:39px;bottom:0}
+.brand{gap:7px;font-size:16px}
+.brand img{width:32px}
 .rate{font-size:12px;padding:0 0 0 10px}
 .rate button{gap:4px}
 .rate b{font-size:13px}
